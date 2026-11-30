@@ -7,9 +7,9 @@
 - فرمت: WebP
 - حداکثر ضلع: 1680 پیکسل
 - کیفیت فشرده‌سازی: 82 (برای فایل‌های سنگین ۷۶)
-- تعداد تصاویر: 125
-- حجم کل: 19.75 مگابایت
-- میانگین حجم: 162 کیلوبایت
+- تعداد تصاویر: 120
+- حجم کل: 18.88 مگابایت
+- میانگین حجم: 161 کیلوبایت
 
 ## تصاویر Wikimedia Commons و اطلاعات انتساب
 
@@ -47,7 +47,6 @@
 | commons-burberry-c3a1c90.webp | File:BURBERRY.jpg | Erika solis | CC BY-SA 3.0 | 68 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ABURBERRY.jpg) |
 | commons-c-ramiques-et-verre-antiques-vitrine8-b64786a.webp | File:Céramiques et verre antiques, vitrine8.JPG | Cédric Boissière | CC BY-SA 3.0 | 55 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AC%C3%A9ramiques_et_verre_antiques%2C_vitrine8.JPG) |
 | commons-camel-skin-perfume-bottles-from-kannauj-39be131.webp | File:Camel skin Perfume Bottles from Kannauj.jpg | David Prasad | CC BY-SA 2.0 | 82 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ACamel_skin_Perfume_Bottles_from_Kannauj.jpg) |
-| commons-cigars-cognac-and-cologne-event-92b643c.webp | File:Cigars Cognac and Cologne Event.jpg | Ethan Turner | CC BY-SA 4.0 | 48 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ACigars_Cognac_and_Cologne_Event.jpg) |
 | commons-collage-lacoste-rostov-on-don-russia-f569452.webp | File:Collage, Lacoste, Rostov-on-Don, Russia.jpg | Vyacheslav Argenberg | CC BY 4.0 | 240 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ACollage%2C_Lacoste%2C_Rostov-on-Don%2C_Russia.jpg) |
 | commons-composition-aromatiques-he-kabosu-4513dc60.webp | File:Composition aromatiques HE kabosu.png | Kenichi Tomiyama, Hirokazu Aoki, Takeshi Oikawa, Kazutoshi Sakurai, Yoko Kasahara and Yukihiro Kawakami | CC BY-SA 4.0 | 50 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AComposition_aromatiques_HE_kabosu.png) |
 | commons-composition-he-main-de-bouddha-98042c77.webp | File:Composition HE main de bouddha.png | Sara Vitalini, Marcello Iriti, Elisa Ovidi, Valentina Laghezza Masci, Antonio Tiezzi, Stefania Garzoli | CC BY-SA 4.0 | 59 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AComposition_HE_main_de_bouddha.png) |
@@ -57,8 +56,6 @@
 | commons-daisy-murakami-marc-jacobs-788743b.webp | File:Daisy Murakami Marc Jacobs.jpg | MamaGorbo | CC0 | 292 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADaisy_Murakami_Marc_Jacobs.jpg) |
 | commons-dead-dinosaur-snif-0e3fcd4.webp | File:Dead Dinosaur Snif.jpg | GorboGreeblis | CC0 | 176 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADead_Dinosaur_Snif.jpg) |
 | commons-dhan-oud-kambodi-rasasi-b544078.webp | File:Dhan Oud Kambodi (Rasasi).JPG | Miansari66 | CC0 | 191 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADhan_Oud_Kambodi_%28Rasasi%29.JPG) |
-| commons-dia-chemical-co-headquater-1-92f739b.webp | File:DIA CHEMICAL Co. HEADQUATER 1.JPG | Tokumeigakarinoaoshima | CC0 | 230 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADIA_CHEMICAL_Co._HEADQUATER_1.JPG) |
-| commons-dia-chemical-co-headquater-2-3d58f7b.webp | File:DIA CHEMICAL Co. HEADQUATER 2.JPG | Tokumeigakarinoaoshima | CC0 | 224 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADIA_CHEMICAL_Co._HEADQUATER_2.JPG) |
 | commons-diptyque-parfum-4242455874-d5771860.webp | File:Diptyque Parfum (4242455874).jpg | THOR | CC BY 2.0 | 107 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADiptyque_Parfum_%284242455874%29.jpg) |
 | commons-double-balsamariums-4th-century-ad-glass-hessisches-landesmuseum--75c29a5.webp | File:Double balsamariums, 4th century AD, glass - Hessisches Landesmuseum Darmstadt - Darmstadt, Germany - DSC09987.jpg | Daderot | Public domain | 164 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADouble_balsamariums%2C_4th_century_AD%2C_glass_-_Hessisches_Landesmuseum_Darmstadt_-_Darmstadt%2C_Germany_-_DSC09987.jpg) |
 | commons-drakkar-noir-200-ml-bottle-c2fffd6.webp | File:Drakkar Noir 200 ml bottle.jpg | Umair.lodhi | CC BY-SA 4.0 | 200 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ADrakkar_Noir_200_ml_bottle.jpg) |
@@ -94,7 +91,6 @@
 | commons-glass-perfume-bottle-met-dp204573-be48ff71.webp | File:Glass perfume bottle MET DP204573.jpg | Unknown | CC0 | 98 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AGlass_perfume_bottle_MET_DP204573.jpg) |
 | commons-glass-perfume-bottle-met-dp205606-91d83560.webp | File:Glass perfume bottle MET DP205606.jpg | Unknown | CC0 | 81 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AGlass_perfume_bottle_MET_DP205606.jpg) |
 | commons-glass-perfume-bottle-met-dp232814-6cd583b7.webp | File:Glass perfume bottle MET DP232814.jpg | Unknown | CC0 | 81 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AGlass_perfume_bottle_MET_DP232814.jpg) |
-| commons-hk-causeway-bay-show-flat-upper-east-18-bottle-april-30-2011-fcb33918.webp | File:HK Causeway Bay Show Flat Upper East 18 香精油 bottle April-30-2011.jpg | Manglae Yium | CC BY-SA 3.0 | 293 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AHK_Causeway_Bay_Show_Flat_Upper_East_18_%E9%A6%99%E7%B2%BE%E6%B2%B9_bottle_April-30-2011.jpg) |
 | commons-hyraceum-at-the-aftel-archive-of-curious-scents-7f6d01ab.webp | File:Hyraceum at the Aftel Archive of Curious Scents.jpg | Mx. Granger | CC0 | 164 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AHyraceum_at_the_Aftel_Archive_of_Curious_Scents.jpg) |
 | commons-jean-jacques-kirstein-paire-de-flacons-parfum-sur-leur-plateau-466e2a2d.webp | File:Jean Jacques Kirstein-Paire de flacons à parfum sur leur plateau.jpg | Ji-Elle | CC BY-SA 4.0 | 303 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AJean_Jacques_Kirstein-Paire_de_flacons_%C3%A0_parfum_sur_leur_plateau.jpg) |
 | commons-language-of-flowers-bookmark-reading-espiritu-santo-triple-extrac-2cd087b.webp | File:"Language of flowers" bookmark reading "Espiritu santo. Triple extract. The most delicate, fragrant and lasting perfume of the age. Tisseau, distillateur-parfumeur, Philadelphia. Bookmark." chromolithograph print.png | Unknown authorUnknown author | Public domain | 159 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3A%22Language_of_flowers%22_bookmark_reading_%22Espiritu_santo._Triple_extract._The_most_delicate%2C_fragrant_and_lasting_perfume_of_the_age._Tisseau%2C_distillateur-parfumeur%2C_Philadelphia._Bookmark.%22_chromolithograph_print.png) |
@@ -107,7 +103,6 @@
 | commons-lyon-5e-mus-e-lugdunum-vases-parfum-en-verre-saint-ir-n-e-lyon-29210e8e.webp | File:Lyon 5e - Musée Lugdunum, vases à parfum en verre (Saint-Irénée, Lyon).jpg | Romainbehar | CC0 | 161 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3ALyon_5e_-_Mus%C3%A9e_Lugdunum%2C_vases_%C3%A0_parfum_en_verre_%28Saint-Ir%C3%A9n%C3%A9e%2C_Lyon%29.jpg) |
 | commons-mus-e-flacon-arfum-001-2d1e81b.webp | File:Musée flacon arfum 001.jpg | Tux-Man | CC BY-SA 3.0 | 217 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AMus%C3%A9e_flacon_arfum_001.jpg) |
 | commons-oita-fragrance-museum-perfume-collection-9c099a52.webp | File:Oita Fragrance Museum, perfume collection.jpg | 妖精書士 | CC0 | 129 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AOita_Fragrance_Museum%2C_perfume_collection.jpg) |
-| commons-opencola-oils-af3653f3.webp | File:OpenCola oils.jpg | foam from Elgaland Vargaland | CC BY-SA 2.0 | 91 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AOpenCola_oils.jpg) |
 | commons-oud-wood-supreme-quality-a911d353.webp | File:Oud Wood Supreme Quality.JPG | Miansari66 | CC0 | 75 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AOud_Wood_Supreme_Quality.JPG) |
 | commons-parfemy-14b04f8.webp | File:Parfemy.jpg | Hondrej at Czech Wikipedia | Public domain | 38 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AParfemy.jpg) |
 | commons-parfemy2-05bade3.webp | File:Parfemy2.JPG | Eliška Pelikánová | CC BY 3.0 | 128 KB | [صفحه منبع](https://commons.wikimedia.org/wiki/File%3AParfemy2.JPG) |
