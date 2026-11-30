@@ -136,9 +136,11 @@ def collect_commons():
                 if not image_url:
                     continue
                 digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:8]
-                filename = "commons-" + safe_slug(title.rsplit(":",1)[-1]) + "-" + digest + ".webp"
+                stem = "commons-" + safe_slug(title.rsplit(":",1)[-1])
+                filename = stem + "-" + digest + ".webp"
                 target = OUT / filename
-                if target.exists() and target.stat().st_size > 5_000:
+                legacy_target = OUT / (stem + "-" + digest[:7] + ".webp")
+                if (target.exists() and target.stat().st_size > 5_000) or legacy_target.exists():
                     continue
                 try:
                     data = fetch(image_url, 8_000_000)
