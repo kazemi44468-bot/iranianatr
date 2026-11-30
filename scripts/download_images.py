@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an optimized WebP photo library for the Iranian Atr website."""
+"""Collect and optimize a curated fragrance photo library as WebP."""
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode, quote
@@ -12,30 +12,31 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "images"
 OUT.mkdir(parents=True, exist_ok=True)
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "IranianAtrImageArchive/1.1 (https://github.com/kazemi44468-bot/iranianatr; contact via repository)"
+UA = "IranianAtrImageArchive/1.2 (https://github.com/kazemi44468-bot/iranianatr)"
 MAX_SIDE = 1680
 WEBP_QUALITY = 82
-MAX_OUTPUT_BYTES = 260_000
-MAX_NEW_IMAGES = 30
+MAX_OUTPUT_BYTES = 320_000
+MAX_NEW_IMAGES = 35
 MIN_SOURCE_BYTES = 25_000
-SEARCHES = [
-    "luxury perfume bottles photography",
-    "perfume bottle collection glass",
-    "perfumer making perfume artisan",
-    "essential oil distillation copper still",
-    "damask rose harvest rose oil",
-    "oud agarwood perfume resin",
-    "natural perfume ingredients flowers spices",
-    "attar traditional perfume bottles",
-    "jasmine lavender essential oil flowers",
-    "fragrance perfume shop display",
+CATEGORIES = [
+    "Category:Perfumes", "Category:Groups of scent bottles",
+    "Category:Essential oils", "Category:Perfume ingredients",
+    "Category:Perfume shops", "Category:Rose oil",
+    "Category:Rose oil distillation", "Category:Perfume bottles",
+    "Category:Perfume manufacture", "Category:Lavender",
 ]
+INCLUDE = ("perfume", "perfumer", "fragrance", "attar", "essential oil", "rose",
+           "jasmine", "lavender", "oud", "agarwood", "sandalwood", "distillation",
+           "scent", "bottle", "aroma", "aromatic", "incense", "bergamot", "vanilla",
+           "saffron", "oil", "flacon", "parfum", "cologne", "eau de")
+EXCLUDE = ("logo", "diagram", "chemical structure", "map", "cigar", "cognac",
+           "headquarter", "insect destroyer", "tanglefoot", "soap duck", "chart")
 
 def fetch(url, limit=12_000_000, attempts=3):
     for attempt in range(attempts):
-        req = Request(url, headers={"User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+        req = Request(url, headers={"User-Agent": UA, "Accept": "image/webp,image/*,*/*;q=0.8"})
         try:
-            with urlopen(req, timeout=45) as response:
+            with urlopen(req, timeout=30) as response:
                 data = response.read(limit + 1)
                 if len(data) > limit:
                     raise ValueError("source exceeds size limit")
@@ -49,26 +50,19 @@ def fetch(url, limit=12_000_000, attempts=3):
             raise
     raise RuntimeError("retries exhausted")
 
-def api_search(term):
-    params = {
-        "action": "query", "format": "json", "formatversion": "2",
-        "generator": "search", "gsrsearch": "filetype:bitmap " + term,
-        "gsrnamespace": "6", "gsrlimit": "18",
-        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
-        "iiurlwidth": "1680"
-    }
+def api_category(category):
+    params = {"action":"query", "format":"json", "formatversion":"2",
+        "generator":"categorymembers", "gcmtitle":category, "gcmtype":"file",
+        "gcmlimit":"50", "prop":"imageinfo", "iiprop":"url|size|mime|extmetadata",
+        "iiurlwidth":str(MAX_SIDE)}
     return json.loads(fetch(API + "?" + urlencode(params), 8_000_000).decode("utf-8"))
 
 def optimize_webp(data, target):
-    image = Image.open(BytesIO(data))
+    image = ImageOps.exif_transpose(Image.open(BytesIO(data)))
     if image.mode not in ("RGB", "RGBA"):
         image = image.convert("RGBA" if "transparency" in image.info else "RGB")
-    image = ImageOps.exif_transpose(image)
     image.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
-    if image.mode == "RGBA":
-        image.save(target, "WEBP", quality=WEBP_QUALITY, method=6)
-    else:
-        image.convert("RGB").save(target, "WEBP", quality=WEBP_QUALITY, method=6)
+    image.save(target, "WEBP", quality=WEBP_QUALITY, method=6)
     if target.stat().st_size > MAX_OUTPUT_BYTES:
         image.convert("RGB").save(target, "WEBP", quality=76, method=6)
     return image.size, target.stat().st_size
@@ -82,7 +76,7 @@ def clean_meta(value):
     value = html.unescape(re.sub(r"<[^>]+>", "", value or ""))
     return re.sub(r"\s+", " ", value).strip()[:180]
 
-def optimize_existing_seeds():
+def optimize_existing_sources():
     for source in list(OUT.iterdir()):
         if source.suffix.lower() not in (".jpg", ".jpeg", ".png"):
             continue
@@ -92,17 +86,33 @@ def optimize_existing_seeds():
             source.unlink()
             print("OPTIMIZED", source.name, "->", target.name, target.stat().st_size, flush=True)
         except Exception as exc:
-            print("SEED SKIP", source.name, str(exc), flush=True)
+            print("SOURCE SKIP", source.name, str(exc), flush=True)
+
+def existing_manifest():
+    result = {}
+    readme = OUT / "README.md"
+    if not readme.exists():
+        return result
+    for line in readme.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [x.strip() for x in line.split("|")[1:-1]]
+        if len(cells) < 6 or "commons-" not in cells[0]:
+            continue
+        filename = cells[0].replace(chr(96), "")
+        source_match = re.search(r"\((https?://[^)]+)\)", cells[5])
+        result[filename] = {"file":filename, "title":cells[1], "artist":cells[2],
+            "license":cells[3], "source":source_match.group(1) if source_match else ""}
+    return result
 
 def collect_commons():
-    seen, manifest, added = set(), [], 0
-    for term in SEARCHES:
+    seen, records, added = set(), [], 0
+    for category in CATEGORIES:
         if added >= MAX_NEW_IMAGES:
             break
         try:
-            result = api_search(term)
-            pages = result.get("query", {}).get("pages", [])
-            print("SEARCH", term, "results", len(pages), flush=True)
+            pages = api_category(category).get("query", {}).get("pages", [])
+            print("CATEGORY", category, "results", len(pages), flush=True)
             for page in pages:
                 if added >= MAX_NEW_IMAGES:
                     break
@@ -110,10 +120,12 @@ def collect_commons():
                 if title in seen:
                     continue
                 seen.add(title)
+                low = title.lower()
+                if not any(word in low for word in INCLUDE) or any(word in low for word in EXCLUDE):
+                    continue
                 info = (page.get("imageinfo") or [{}])[0]
-                mime = info.get("mime", "")
-                width, height = info.get("width", 0), info.get("height", 0)
-                source_size = info.get("size", 0)
+                mime, width, height, source_size = (info.get("mime",""), info.get("width",0),
+                    info.get("height",0), info.get("size",0))
                 if mime not in ("image/jpeg", "image/png", "image/webp"):
                     continue
                 if source_size < MIN_SOURCE_BYTES or source_size > 25_000_000:
@@ -124,61 +136,71 @@ def collect_commons():
                 if not image_url:
                     continue
                 digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:8]
-                filename = "commons-" + safe_slug(title.rsplit(":", 1)[-1]) + "-" + digest + ".webp"
+                filename = "commons-" + safe_slug(title.rsplit(":",1)[-1]) + "-" + digest + ".webp"
                 target = OUT / filename
                 if target.exists() and target.stat().st_size > 5_000:
                     continue
                 try:
                     data = fetch(image_url, 8_000_000)
                     size, output_bytes = optimize_webp(data, target)
-                    if output_bytes > 450_000:
+                    if output_bytes > 500_000:
                         target.unlink(missing_ok=True)
                         print("SKIP oversized", title, output_bytes, flush=True)
                         continue
-                    metadata = info.get("extmetadata", {})
-                    artist = clean_meta(metadata.get("Artist", {}).get("value", "Unknown"))
-                    license_name = clean_meta(metadata.get("LicenseShortName", {}).get("value", "Check source page"))
-                    source_page = "https://commons.wikimedia.org/wiki/" + quote(title.replace(" ", "_"))
-                    manifest.append({"file": filename, "title": title, "artist": artist,
-                        "license": license_name, "source": source_page,
-                        "width": size[0], "height": size[1], "bytes": output_bytes})
+                    meta = info.get("extmetadata", {})
+                    artist = clean_meta(meta.get("Artist",{}).get("value","Unknown"))
+                    license_name = clean_meta(meta.get("LicenseShortName",{}).get("value","Check source page"))
+                    source_page = "https://commons.wikimedia.org/wiki/" + quote(title.replace(" ","_"))
+                    records.append({"file":filename,"title":title,"artist":artist,
+                        "license":license_name,"source":source_page,"width":size[0],
+                        "height":size[1],"bytes":output_bytes})
                     added += 1
                     print("SAVED", added, filename, size, output_bytes, flush=True)
-                    time.sleep(0.8)
+                    time.sleep(1.2)
                 except Exception as exc:
-                    print("IMAGE SKIP", title, str(exc)[:220], flush=True)
+                    print("IMAGE SKIP", title, str(exc)[:180], flush=True)
                     time.sleep(2.0)
-            time.sleep(2.0)
+            time.sleep(1.2)
         except Exception as exc:
-            print("SEARCH SKIP", term, str(exc)[:220], flush=True)
-            time.sleep(3.0)
-    return manifest
+            print("CATEGORY SKIP", category, str(exc)[:180], flush=True)
+            time.sleep(2.0)
+    return records
 
 def main():
-    optimize_existing_seeds()
-    records = collect_commons()
-    lines = [
-        "# آرشیو تصاویر ایرانیان عطر", "",
-        "تصاویر این پوشه برای استفاده وب به WebP تبدیل و بهینه شده‌اند.",
-        "حداکثر ضلع تصاویر ۱۶۸۰ پیکسل و کیفیت فشرده‌سازی معمول ۸۲ است.",
-        "", "## تصاویر گردآوری‌شده از Wikimedia Commons", "",
-        "| فایل | عنوان | پدیدآورنده | مجوز | ابعاد | حجم | منبع |",
-        "|---|---|---|---|---:|---:|---|"
-    ]
-    for item in records:
-        lines.append("| {} | {} | {} | {} | {}×{} | {:.0f} KB | [منبع]({}) |".format(
-            item["file"], item["title"].replace("|", "/"), item["artist"].replace("|", "/"),
-            item["license"].replace("|", "/"), item["width"], item["height"],
-            item["bytes"] / 1024, item["source"]))
-    images = [p for p in OUT.iterdir() if p.suffix.lower() == ".webp"]
-    total_bytes = sum(p.stat().st_size for p in images)
-    lines += ["", "## آمار آرشیو", "", f"- تعداد تصاویر WebP: {len(images)}",
-              f"- حجم کل: {total_bytes / 1024 / 1024:.2f} MB",
-              f"- میانگین حجم: {total_bytes / max(1, len(images)) / 1024:.0f} KB", ""]
+    optimize_existing_sources()
+    previous = existing_manifest()
+    new_records = collect_commons()
+    for item in new_records:
+        previous[item["file"]] = item
+    (OUT / "sources-batch-latest.json").write_text(
+        json.dumps(new_records, ensure_ascii=False, indent=2), encoding="utf-8")
+    image_files = [p for p in OUT.iterdir() if p.suffix.lower() == ".webp"]
+    total_bytes = sum(p.stat().st_size for p in image_files)
+    lines = ["# آرشیو تصاویر ایرانیان عطر", "",
+        "تصاویر این پوشه به‌صورت محلی ذخیره شده و برای استفاده در وب به WebP بهینه شده‌اند.",
+        "", "## مشخصات فنی", "", "- فرمت: WebP",
+        f"- حداکثر ضلع: {MAX_SIDE} پیکسل", f"- کیفیت فشرده‌سازی: {WEBP_QUALITY} (برای فایل‌های سنگین ۷۶)",
+        f"- تعداد تصاویر: {len(image_files)}", f"- حجم کل: {total_bytes / 1024 / 1024:.2f} مگابایت",
+        f"- میانگین حجم: {total_bytes / max(1,len(image_files)) / 1024:.0f} کیلوبایت",
+        "", "## تصاویر Wikimedia Commons و اطلاعات انتساب", "",
+        "| فایل | عنوان | پدیدآورنده | مجوز | حجم | منبع |", "|---|---|---|---|---:|---|"]
+    for filename, item in sorted(previous.items()):
+        path = OUT / filename
+        if not path.exists():
+            continue
+        lines.append("| {} | {} | {} | {} | {:.0f} KB | [صفحه منبع]({}) |".format(
+            filename, item.get("title","").replace("|","/"),
+            item.get("artist","نامشخص").replace("|","/"),
+            item.get("license","بررسی صفحه منبع").replace("|","/"),
+            path.stat().st_size/1024, item.get("source","")))
+    seeds = [p for p in image_files if not p.name.startswith("commons-")]
+    lines += ["", "## تصاویر اولیه", ""]
+    lines += ["- {} — {:.0f} KB".format(p.name,p.stat().st_size/1024) for p in seeds]
+    lines.append("")
     (OUT / "README.md").write_text("\n".join(lines), encoding="utf-8")
-    print("FINAL WEBP COUNT:", len(images), "TOTAL MB:", round(total_bytes / 1024 / 1024, 2), flush=True)
-    if len(images) < 20:
-        raise SystemExit("Too few optimized local images; inspect collection sources.")
+    print("FINAL WEBP COUNT:",len(image_files),"TOTAL MB:",round(total_bytes/1024/1024,2),flush=True)
+    if len(image_files) < 70:
+        raise SystemExit("The archive is below the 70-image target.")
 
 if __name__ == "__main__":
     main()
