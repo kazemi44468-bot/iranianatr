@@ -16,21 +16,22 @@ UA = "IranianAtrImageArchive/1.1 (https://github.com/kazemi44468-bot/iranianatr;
 MAX_SIDE = 1680
 WEBP_QUALITY = 82
 MAX_OUTPUT_BYTES = 260_000
-MAX_NEW_IMAGES = 45
+MAX_NEW_IMAGES = 30
 MIN_SOURCE_BYTES = 25_000
 SEARCHES = [
-    "perfume bottle photography", "luxury perfume bottles",
-    "perfume atomizer glass bottle", "perfumer making perfume",
-    "perfume laboratory", "essential oil distillation",
-    "rose oil distillation", "damask rose harvest",
-    "attar perfume traditional", "oud agarwood resin",
-    "sandalwood essential oil", "jasmine flowers essential oil",
-    "lavender essential oil", "bergamot citrus fruit",
-    "vanilla pods spice", "saffron flowers harvest",
-    "perfume ingredients natural", "fragrance shop perfume display",
+    "luxury perfume bottles photography",
+    "perfume bottle collection glass",
+    "perfumer making perfume artisan",
+    "essential oil distillation copper still",
+    "damask rose harvest rose oil",
+    "oud agarwood perfume resin",
+    "natural perfume ingredients flowers spices",
+    "attar traditional perfume bottles",
+    "jasmine lavender essential oil flowers",
+    "fragrance perfume shop display",
 ]
 
-def fetch(url, limit=12_000_000, attempts=5):
+def fetch(url, limit=12_000_000, attempts=3):
     for attempt in range(attempts):
         req = Request(url, headers={"User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
         try:
@@ -41,7 +42,7 @@ def fetch(url, limit=12_000_000, attempts=5):
                 return data
         except HTTPError as exc:
             if exc.code == 429 or 500 <= exc.code < 600:
-                delay = min(30, 3 * (attempt + 1))
+                delay = min(12, 2 * (attempt + 1))
                 print("HTTP", exc.code, "retry in", delay, "seconds", flush=True)
                 time.sleep(delay)
                 continue
@@ -143,14 +144,14 @@ def collect_commons():
                         "width": size[0], "height": size[1], "bytes": output_bytes})
                     added += 1
                     print("SAVED", added, filename, size, output_bytes, flush=True)
-                    time.sleep(2.0)
+                    time.sleep(0.8)
                 except Exception as exc:
                     print("IMAGE SKIP", title, str(exc)[:220], flush=True)
-                    time.sleep(4.0)
+                    time.sleep(2.0)
             time.sleep(2.0)
         except Exception as exc:
             print("SEARCH SKIP", term, str(exc)[:220], flush=True)
-            time.sleep(6.0)
+            time.sleep(3.0)
     return manifest
 
 def main():
