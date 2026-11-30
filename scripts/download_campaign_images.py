@@ -99,3 +99,5 @@ def main():
         raise SystemExit("Fewer than 20 suitable images found; refusing incomplete batch.")
 if __name__ == "__main__":
     main()
+
+# Trigger curated campaign photo collection after workflow installation.
