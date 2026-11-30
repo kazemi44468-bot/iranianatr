@@ -1,15 +1,41 @@
-# Iranian Atr — Image Archive
+# ایرانیان عطر | Iranian Atr
 
-This repository is the source archive for the future Iranian Atr fragrance website.
+وب‌سایت فارسی و راست‌چین معرفی، فروش و عرضه عطر، ادکلن، عطرهای روغنی، اسانس و مواد اولیه معطر.
 
-## Image collection
-- `assets/images/`: curated fragrance, perfume bottle, ingredient, attar and botanical photography.
-- `scripts/download_images.py`: repeatable downloader with image validation.
-- `.github/workflows/collect-images.yml`: downloads the collection automatically after the collector is added or manually through GitHub Actions.
+## صفحات وب‌سایت
+- خانه: `index.html`
+- فروشگاه و فیلتر محصولات: `shop.html`
+- جزئیات محصول: `product.html?id=...`
+- عطرهای روغنی: `attar.html`
+- اسانس و مواد اولیه: `essences.html`
+- برندها: `brands.html`
+- فروش عمده: `wholesale.html`
+- درخواست نمایندگی: `agency.html`
+- درباره ما، تماس و پرسش‌های متداول
+- سبد درخواست: `order.html`
 
-Run locally:
+## ساختار دارایی‌ها
+- `assets/images/`: تصاویر WebP و منابع آرشیو تصویری
+- `assets/fonts/`: فونت محلی Vazirmatn و فونت‌های همراه مخزن
+- `assets/css/site.css`: طراحی واکنش‌گرا و اجزای مشترک
+- `assets/js/site.js`: کاتالوگ نمونه، جست‌وجو، فیلتر، علاقه‌مندی، سبد درخواست و اسلایدر صفحه اصلی
+
+## راه‌اندازی
+سایت به فریم‌ورک یا CDN وابسته نیست و به‌صورت صفحات ایستا اجرا می‌شود. برای تست محلی می‌توانید از یک وب‌سرور ساده در ریشه مخزن استفاده کنید:
+
 ```bash
-python scripts/download_images.py
+python -m http.server 8000
 ```
 
-Image source URLs are recorded in `assets/images/README.md`. This is a visual research archive; before commercial publication, verify the rights and permitted uses of each source image.
+سپس نشانی `http://localhost:8000` را باز کنید.
+
+## وضعیت فروش و سفارش
+در نسخه فعلی، کاتالوگ و سبد درخواست در مرورگر کار می‌کنند و متن درخواست خرید برای کپی آماده می‌شود. فرم‌های تماس و همکاری نمایشی هستند؛ اتصال به پایگاه داده، پیام‌رسان/CRM، درگاه پرداخت، مدیریت موجودی و ارسال سفارش باید در مرحله بعد به سرویس عملیاتی متصل شود. قیمت و موجودی محصولات نمونه عمداً ساختگی درج نشده و به‌صورت «استعلام» نمایش داده می‌شود.
+
+نام برندهای بین‌المللی صرفاً برای معرفی سبد هدف و دسته‌های قابل بررسی درج شده‌اند و به معنی اخذ نمایندگی یا رابطه تجاری رسمی نیستند.
+
+## بررسی خودکار
+با هر تغییر در صفحات و دارایی‌های سایت، GitHub Actions فایل‌های محلی، ارجاعات تصاویر و نحو JavaScript را بررسی می‌کند.
+
+## آرشیو تصاویر
+منابع و مشخصات حقوق استفاده تصاویر در `assets/images/README.md` ثبت شده‌اند. پیش از استفاده تجاری از هر تصویر، شرایط مجوز همان فایل باید رعایت شود.
