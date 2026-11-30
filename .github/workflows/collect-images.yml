@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Sync main before downloading
+        run: git pull --rebase origin main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
@@ -25,7 +27,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add assets/images
           if ! git diff --cached --quiet; then
             git commit -m "Add curated fragrance image archive"
