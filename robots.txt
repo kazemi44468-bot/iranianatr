@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kazemi44468-bot.github.io/iranianatr/sitemap.xml
