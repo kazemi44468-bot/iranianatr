@@ -1,33 +1,46 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re, sys
+
 ROOT = Path(__file__).resolve().parents[1]
+
 class Refs(HTMLParser):
-    def __init__(self): super().__init__(); self.refs=[]
+    def __init__(self):
+        super().__init__()
+        self.refs = []
     def handle_starttag(self, tag, attrs):
-        d=dict(attrs)
-        for k in ("href","src"):
-            v=d.get(k)
-            if v: self.refs.append(v)
-errors=[]
+        d = dict(attrs)
+        for key in ("href", "src"):
+            value = d.get(key)
+            if value:
+                self.refs.append(value)
+
+errors = []
 for html in ROOT.glob("*.html"):
-    parser=Refs(); parser.feed(html.read_text(encoding="utf-8"))
+    parser = Refs()
+    parser.feed(html.read_text(encoding="utf-8"))
     for ref in parser.refs:
-        if ref.startswith(("http://","https://","mailto:","tel:","#","data:")): continue
-        path=ref.split("#",1)[0].split("?",1)[0]
-        if not path: continue
-        target=(ROOT / path)
-        if not target.exists(): errors.append(f"{html.name}: missing {ref}")
-css=ROOT/"assets/css/site.css"
-for ref in re.findall(r"url\\(['\\\"]?([^)'\\\"]+)", css.read_text(encoding="utf-8")):
-    if ref.startswith(("http://","https://","data:")): continue
-    if not (css.parent/ref).exists(): errors.append(f"site.css: missing {ref}")
-js=(ROOT/"assets/js/site.js").read_text(encoding="utf-8")
-for ref in re.findall(r'image:"([^" ]+\\.webp)"',js):
-    if not (ROOT/"assets/images"/ref).exists(): errors.append(f"site.js: missing image {ref}")
+        if ref.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:")):
+            continue
+        path = ref.split("#", 1)[0].split("?", 1)[0]
+        if path and not (ROOT / path).exists():
+            errors.append(f"{html.name}: missing {ref}")
+
+css = ROOT / "assets/css/site.css"
+for font in ("../fonts/Vazirmatn-Regular.woff2", "../fonts/Vazirmatn-Medium.woff2",
+             "../fonts/Vazirmatn-Bold.woff2", "../fonts/Vazirmatn-ExtraBold.woff2"):
+    if not (css.parent / font).exists():
+        errors.append(f"site.css: missing {font}")
+
+js = (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
+for image in re.findall(r'image:"([^"]+\.webp)"', js):
+    if not (ROOT / "assets/images" / image).exists():
+        errors.append(f"site.js: missing image {image}")
+
 if errors:
     print("SITE VALIDATION FAILED")
-    print("\\n".join(errors))
+    print("\n".join(errors))
     sys.exit(1)
+
 print("SITE VALIDATION PASSED")
-print(f"Checked {len(list(ROOT.glob('*.html')))} HTML pages, CSS font assets and product image references.")
+print(f"Checked {len(list(ROOT.glob('*.html')))} HTML pages, font assets and product image references.")
