@@ -31,14 +31,14 @@ def get_bytes(url, limit=MAX_BYTES):
         return response.read(limit + 1)
 
 def valid(data):
-    return len(data) > MIN_BYTES and data.startswith((b"\\xff\\xd8\\xff", b"\\x89PNG\\r\\n\\x1a\\n", b"RIFF"))
+    return len(data) > MIN_BYTES and data.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n", b"RIFF"))
 
 def api(params):
     return json.loads(get_bytes(API + "?" + urlencode(params), 12_000_000).decode("utf-8"))
 
 def slug(title):
     stem = title.rsplit(":", 1)[-1]
-    stem = re.sub(r"\\.(jpe?g|png|webp)$", "", stem, flags=re.I)
+    stem = re.sub(r"\.(jpe?g|png|webp)$", "", stem, flags=re.I)
     return (re.sub(r"[^A-Za-z0-9]+", "-", stem).strip("-").lower() or "fragrance-photo")[:65]
 
 def seed():
@@ -114,7 +114,7 @@ def main():
     for filename,title,artist,lic,url in records:
         lines.append("| {} | {} | {} | {} | [مشاهده]({}) |".format(filename,title.replace("|","/"),artist.replace("|","/"),lic.replace("|","/"),url))
     lines += ["","فایل‌های اولیه با پیشوندهای perfume، attar و fragrance نیز نگهداری می‌شوند.",""]
-    (OUT / "README.md").write_text("\\n".join(lines), encoding="utf-8")
+    (OUT / "README.md").write_text("\n".join(lines), encoding="utf-8")
     total = sum(p.suffix.lower() in (".jpg",".jpeg",".png",".webp") for p in OUT.iterdir())
     print("TOTAL LOCAL IMAGE FILES:", total)
     if total < 20:
