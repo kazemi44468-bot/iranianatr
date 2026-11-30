@@ -39,3 +39,53 @@
 @media(max-width:600px){.guide-hero-mark{width:82px;height:82px}.guide-hero-mark span{font-size:27px}.guide-hero-mark small{font-size:6px;letter-spacing:.5px}.guide-intro{display:block}.guide-reading{margin-top:18px}.guide-family-grid,.guide-note-timeline,.guide-two-col,.guide-concentration,.guide-preference,.guide-use-grid{grid-template-columns:1fr}.guide-occasion{grid-template-columns:repeat(2,1fr)}.guide-page{padding:20px 16px;min-height:0}.guide-page h2{font-size:20px}.guide-sidebar{grid-template-columns:1fr 1fr;padding:8px}.guide-sidebar button{padding:9px 6px;font-size:10px}.guide-footer-cta{display:block;padding:22px 18px}.guide-footer-cta>div:last-child{margin-top:16px}.guide-pagination button{padding:8px 12px}}
 
 .guide-sources{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px;padding:17px 20px;border:1px solid var(--line);background:#fffefa;font-size:10px}.guide-sources strong{font-size:11px;color:var(--gold-dark)}.guide-sources a{color:#655b4e;text-decoration:none;border-bottom:1px solid #d8cbb8}.guide-sources a:hover{color:var(--gold-dark)}
+
+/* Expanded fragrance journal and interactive scent finder */
+.guide-family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-family{min-height:132px}
+.guide-family p{line-height:2}
+.guide-page{min-height:720px}
+.guide-page h2{max-width:900px}
+.guide-note-timeline>div{min-height:205px}
+.guide-two-col>div{min-height:112px}
+.guide-concentration>div{min-height:125px}
+.guide-occasion>div{min-height:90px}
+.guide-use-grid>div{min-height:105px}
+.guide-checklist{margin:12px 0;padding-right:24px}
+.guide-checklist li{padding-bottom:14px}
+.guide-checklist li::marker{font-size:12px}
+.guide-score-table{border:1px solid var(--line);margin-top:12px}
+.guide-score-table>div{display:grid;grid-template-columns:155px 1fr;border-bottom:1px solid var(--line)}
+.guide-score-table>div:last-child{border-bottom:0}
+.guide-score-table>div>*{padding:9px 13px;font-size:11px}
+.guide-score-table>div:first-child{background:#f1ece3;color:#4b4032}
+.guide-score-table>div:not(:first-child)>:first-child{font-weight:700}
+.guide-score-table>div:not(:first-child)>:last-child{color:var(--muted)}
+.guide-cta-links,.quiz-actions,.quiz-result-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.guide-source-list{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px;padding:17px 20px;margin-top:18px;border:1px solid var(--line);background:#fffefa;font-size:10px}
+.guide-source-list strong{font-size:11px;color:var(--gold-dark);width:100%}
+.guide-source-list a{color:#655b4e;border-bottom:1px solid #d8cbb8}
+.guide-source-list a:hover{color:var(--gold-dark)}
+.guide-bottom-sources{margin-top:22px}
+.guide-quiz-page{background:#fffefa}
+.scent-quiz{display:grid;gap:13px}
+.scent-quiz fieldset{margin:0;padding:15px 17px;border:1px solid var(--line);min-width:0}
+.scent-quiz legend{padding:0 6px;font-size:12px;font-weight:700;color:#39332c}
+.scent-quiz label{display:flex;align-items:center;gap:9px;padding:8px 10px;margin:4px 0;border:1px solid #eee9e1;background:#fffefa;font-size:11px;color:#625b52;cursor:pointer;transition:.18s}
+.scent-quiz label:has(input:checked){border-color:#b79b6b;background:#f7f2e9;color:#3b3022}
+.scent-quiz input{accent-color:var(--gold-dark);width:15px;height:15px;flex-shrink:0}
+.quiz-result{margin-top:22px;padding:22px;background:#f1ece3;border:1px solid #e1d7c8;border-right:3px solid var(--gold)}
+.quiz-result[hidden]{display:none}
+.quiz-result-kicker{font-size:10px;color:var(--gold-dark);font-weight:700}
+.quiz-result h3{font-size:22px;margin:5px 0 0}
+.quiz-result-sub{display:block;color:#9a8056;font:11px Georgia,serif;letter-spacing:1px}
+.quiz-result>p{font-size:12px;color:#655d53;margin:12px 0}
+.quiz-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-result-grid>div{padding:13px;background:#fffefa;border:1px solid #e6ded1}
+.quiz-result-grid b,.quiz-result-grid span{display:block}
+.quiz-result-grid b{font-size:11px}
+.quiz-result-grid span{font-size:11px;color:var(--muted);margin-top:5px}
+.quiz-tie{font-size:11px!important;color:#80643b!important}
+.quiz-result-actions{margin-top:15px}
+@media(max-width:850px){.guide-page{min-height:0}.guide-note-timeline>div{min-height:0}}
+@media(max-width:600px){.guide-family-grid{grid-template-columns:1fr}.guide-family{min-height:0}.guide-page{padding:20px 16px}.guide-page h2{font-size:20px}.guide-score-table>div{grid-template-columns:105px 1fr}.guide-score-table>div>*{padding:8px;font-size:10px}.quiz-result-grid{grid-template-columns:1fr}.scent-quiz fieldset{padding:12px}.guide-source-list{align-items:flex-start;flex-direction:column}.guide-source-list strong{width:auto}}
